@@ -1,0 +1,643 @@
+/* ============================================================================
+ * SCP — Sistema de Control de Personal
+ * Estándares visuales y accesibilidad WCAG 2.1 AA (Diseño_Interfaz_Usuario.pdf §3.2)
+ * ============================================================================ */
+
+:root {
+  --azul-institucional: #241A61;
+  --azul-accion: #2A62CC;
+  --azul-accion-hover: #1F4EA8;
+  --gris-oscuro: #5F5F5F;
+  --gris-claro: #F2F4F8;
+  --borde: #D4DAE5;
+  --texto: #222222;
+  --blanco: #FFFFFF;
+
+  --verde-texto: #1B5E20;
+  --verde-fondo: #E3F4E4;
+  --ambar-texto: #7A4B00;
+  --ambar-fondo: #FFF3CD;
+  --rojo-texto: #A31515;
+  --rojo-fondo: #FDE4E4;
+  --rojo-borde: #C62828;
+  --info-texto: #1B4FB8;
+  --info-fondo: #E1EBFD;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+  font-size: 14px;
+  color: var(--texto);
+  background-color: var(--blanco);
+  line-height: 1.45;
+}
+
+a {
+  color: var(--azul-accion);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--azul-accion);
+  outline-offset: 2px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Estructura general de pantalla (UI §3.2.4) */
+.scp-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.scp-topbar {
+  background-color: var(--azul-institucional);
+  color: var(--blanco);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.scp-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.scp-logo-pill {
+  background-color: var(--blanco);
+  color: var(--azul-institucional);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.scp-user-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+}
+
+.scp-role-pill {
+  background-color: rgba(255, 255, 255, 0.16);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.scp-btn-logout {
+  background: transparent;
+  color: var(--blanco);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 34px;
+}
+
+.scp-btn-logout:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.scp-body {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+}
+
+.scp-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background-color: var(--gris-claro);
+  border-right: 1px solid var(--borde);
+  padding: 16px 0;
+}
+
+.scp-nav-link {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 11px 18px;
+  font-size: 14px;
+  color: var(--texto);
+  background: transparent;
+  border: none;
+  border-left: 4px solid transparent;
+  cursor: pointer;
+}
+
+.scp-nav-link:hover {
+  background-color: #E5EAF4;
+  text-decoration: none;
+}
+
+.scp-nav-link.active {
+  background-color: var(--info-fondo);
+  color: var(--azul-institucional);
+  font-weight: 700;
+  border-left-color: var(--azul-accion);
+}
+
+.scp-main {
+  flex: 1;
+  padding: 24px 28px;
+  min-width: 0;
+}
+
+.scp-footer {
+  background-color: var(--gris-claro);
+  border-top: 1px solid var(--borde);
+  padding: 10px 24px;
+  font-size: 12.5px;
+  color: var(--gris-oscuro);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Tipografía (UI §3.2.2) */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--azul-institucional);
+}
+
+.page-subtitle {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--gris-oscuro);
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--azul-institucional);
+}
+
+/* Botones (UI §3.2.3, altura mínima 36px) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 36px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--azul-accion);
+  color: var(--blanco);
+  border-color: var(--azul-accion);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--azul-accion-hover);
+}
+
+.btn-secondary {
+  background-color: var(--blanco);
+  color: var(--azul-accion);
+  border-color: var(--azul-accion);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #EEF3FC;
+}
+
+.btn-danger {
+  background-color: var(--rojo-texto);
+  color: var(--blanco);
+  border-color: var(--rojo-texto);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #821010;
+}
+
+.btn-danger-outline {
+  background-color: var(--blanco);
+  color: var(--rojo-texto);
+  border-color: var(--rojo-borde);
+}
+
+.btn-danger-outline:hover:not(:disabled) {
+  background-color: var(--rojo-fondo);
+}
+
+.btn-lg {
+  min-height: 42px;
+  padding: 10px 18px;
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+/* Formularios */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 780px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-field.full {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gris-oscuro);
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.locked-tag {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gris-oscuro);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--texto);
+  background-color: var(--blanco);
+  border: 1px solid #BFC7D5;
+  border-radius: 4px;
+  padding: 8px 10px;
+  min-height: 36px;
+  width: 100%;
+}
+
+.form-textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.form-input.is-error,
+.form-select.is-error,
+.form-textarea.is-error {
+  border-color: var(--rojo-borde);
+  background-color: #FFF8F8;
+}
+
+.form-input:disabled,
+.form-select:disabled {
+  background-color: var(--gris-claro);
+  color: var(--gris-oscuro);
+  cursor: not-allowed;
+}
+
+.field-error {
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--rojo-texto);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  align-items: center;
+}
+
+/* Pestañas (UI §3.2.3) */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--borde);
+  margin-bottom: 20px;
+  gap: 4px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gris-oscuro);
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  color: var(--azul-accion);
+  border-bottom-color: var(--azul-accion);
+}
+
+/* Alertas y mensajes (UI §§3.2.1, 3.6) */
+.alert {
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-success {
+  background-color: var(--verde-fondo);
+  color: var(--verde-texto);
+  border: 1px solid #B5DFB9;
+}
+
+.alert-error {
+  background-color: var(--rojo-fondo);
+  color: var(--rojo-texto);
+  border: 1px solid var(--rojo-borde);
+}
+
+.alert-info {
+  background-color: var(--info-fondo);
+  color: var(--info-texto);
+  border: 1px solid #B6CEF8;
+}
+
+.alert-neutral {
+  background-color: var(--gris-claro);
+  color: var(--gris-oscuro);
+  border: 1px solid var(--borde);
+}
+
+/* Etiquetas de estado (color + texto) */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-success { background-color: var(--verde-fondo); color: var(--verde-texto); }
+.badge-warning { background-color: var(--ambar-fondo); color: var(--ambar-texto); }
+.badge-error { background-color: var(--rojo-fondo); color: var(--rojo-texto); }
+.badge-info { background-color: var(--info-fondo); color: var(--info-texto); }
+.badge-neutral { background-color: var(--gris-claro); color: var(--gris-oscuro); }
+
+/* Tablas */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+}
+
+.scp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.scp-table th {
+  background-color: var(--gris-claro);
+  color: var(--azul-institucional);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  padding: 11px 12px;
+  border-bottom: 2px solid var(--borde);
+  white-space: nowrap;
+}
+
+.scp-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #E8ECF2;
+  vertical-align: middle;
+}
+
+.scp-table tr.editing-row {
+  background-color: #EEF4FF;
+}
+
+.scp-table tr.total-row {
+  background-color: var(--gris-claro);
+  font-weight: 700;
+}
+
+/* Tarjetas y paneles */
+.panel {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.filter-bar {
+  background-color: var(--gris-claro);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background-color: var(--gris-claro);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gris-oscuro);
+  margin-top: 4px;
+}
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.equal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Login P-01 */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--gris-claro);
+}
+
+.login-top-strip {
+  height: 10px;
+  background-color: var(--azul-institucional);
+}
+
+.login-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 28px;
+  box-shadow: 0 4px 16px rgba(36, 26, 97, 0.08);
+}
+
+.input-group {
+  display: flex;
+  gap: 8px;
+}
+
+/* Modales (P-09 y confirmaciones) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-box {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  width: 100%;
+  max-width: 520px;
+  padding: 22px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.modal-title {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--azul-institucional);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--gris-oscuro);
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-top: 6px;
+}
+
+.radio-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .two-col-grid,
+  .equal-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
